@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width = device-width , initial-scale = 1.0">
+    <title>My Personal Portfolio</title>
+    <link rel="Stylesheet" href="Style.css">
+    <link rel="Stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+</head>
+<body>
+    <div id="header">
+    <div id="container">
+        <nav>
+            <img src="images/Ganesh!.png"  class="logo">
+            <ul>
+                <li><a href="#header">Home</a></li>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+         <div class="header-text">
+            <p>I.T. Engineering Student</p>
+            <h1>Hi, I'm <span>Ganesh</span> <br>Prabhu from<br> K.C. college of <br>Engineering</h1>
+
+         </div>
+    </div>
+</div>
+
+<!------about------->
+<div id="about">
+    <div class="container">
+        <div class="row">
+            <div class="about-col-1">
+                <img src="images/personalphoto.jpeg">
+            </div>
+            <div class="about-col-2">
+                <h1 class="subtitle">About Me</h1>
+                <p>I'm Ganesh, a second-year IT engineering student passionate about coding, problem-solving, and building user-friendly applications. I work with Html & css, Java, Python, and C, and enjoy exploring web development, AI/ML, and network security. Whether it's debugging code or designing clean interfaces, I love turning ideas into functional solutions.</p>
+             <div class="tab-titles">
+                <p class="tab-links active-links" onclick="opentab('skills')">Skills</p>
+                <p class="tab-links" onclick="opentab('certificates')">Certificates</p>
+             </div>
+             <div class="tab-contents active-tabs" id="skills">
+                <ol>
+                    <li>Knows coding in c-programming.</li>
+                    <li>Knows programming concepts in Python.</li>
+                    <li>Data structure in c-programming.</li>
+                </ol>
+             </div>
+              <div class="tab-contents" id="certificates">
+               
+                   <ol>
+                    <li><a href="docs/c-programming certificate.jpg" target="_blank">C-programming certificate</a></li>
+                    <li><a href="docs/1-813d7323-0385-44a5-aeb9-775c2a05bb46.pdf" target="_blank">Python certificate</a></li>
+                    <li><a href="docs/Ganesh prabhu B-58 I.T ADSA Certificate.pdf" target="_blank">DSA in c-programming certificate</a></li>
+
+                </ol>
+             </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-------contact---------->
+<div id="contact">
+    <div class="container">
+        <div class="row">
+            <div class="contact-left">
+                <h1 class="subtitle">Contact Me</h1>
+                <p><i class="fa-solid fa-envelope"></i> it24.ganesh.prabhu@kccemsr.edu.in</p>
+                <p><i class="fa-solid fa-phone"></i> 9967084305</p>
+                <div class="social-icons">
+                   <a href="https://www.linkedin.com/in/ganesh-prabhu-6a94b333a/" target="_blank">
+                     <i class="fab fa-linkedin"></i>
+                      </a>
+                </div>
+            </div>
+            <div class="contact-right">
+              <form name="submit-to-google-sheet">
+                <input type="text" name="Name" placeholder="Your name" required>
+                <input type="email" name="Email" placeholder="Your Email" required>
+                <textarea name="Message" rows="10" placeholder="Your Message"></textarea>
+                <button type="submit" class="btn btn2">Submit</button>
+              </form>
+              <span id="msg"></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    var tablinks = document.getElementsByClassName("tab-links");
+    var tabcontents = document.getElementsByClassName("tab-contents");
+
+    function opentab( tabname)
+    {
+        for(tablink of tablinks)
+    {
+        tablink.classList.remove("active-links");
+    }
+
+       for(tabcontent of tabcontents)
+       {
+        tabcontent.classList.remove("active-tabs");
+       }
+
+       event.currentTarget.classList.add("active-links");
+       document.getElementById(tabname).classList.add("active-tabs");
+    }
+</script>
+
+<script>
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbyBxyMl-X9ndarorK18LmivTvaKQJkqv9o7aqmbnIFqqZUQrm4inwvwazrVERCVSTc/exec'
+  const form = document.forms['submit-to-google-sheet']
+  const msg = document.getElementById("msg")
+
+  form.addEventListener('submit', e => {
+    e.preventDefault()
+    fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+      .then(response => {
+        msg.innerHTML="Response submitted Successfully!"
+        setTimeout(function(){
+            msg.innerHTML=""
+        },1000)
+        form.reset()
+      })
+      .catch(error => console.error('Error!', error.message))
+  })
+</script>
+
+<script>
+  // Disable right-click
+  document.addEventListener('contextmenu', event => event.preventDefault());
+
+  // Disable specific key combinations
+  document.addEventListener('keydown', function (event) {
+    // Block F12 (DevTools), Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U
+    if (
+      event.key === 'F12' ||
+      (event.ctrlKey && event.shiftKey && (event.key === 'I' || event.key === 'J')) ||
+      (event.ctrlKey && event.key === 'U')
+    ) {
+      event.preventDefault();
+    }
+  });
+</script>
+</body>
+</html>
